@@ -6,8 +6,8 @@ import java.nio.file.Paths;
 /**
  * This class was designed to test the GraphProject
  *
- * @author <Put something here>
- * @version <Put something here>
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class GraphProjectTest extends TestCase {
     /** Command file the tests write and then run */

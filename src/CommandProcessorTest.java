@@ -3,8 +3,8 @@ import student.TestCase;
 /**
  * Tests for the CommandProcessor class.
  *
- * @author {Your Name Here}
- * @version {Put Something Here}
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class CommandProcessorTest extends TestCase {
     /** Processor under test, with hash tables of size 4 */

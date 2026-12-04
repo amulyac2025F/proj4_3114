@@ -1,8 +1,8 @@
 import student.TestCase;
 
 /**
- * @author <Put something here>
- * @version <Put something here>
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class HashTest extends TestCase {
     /** Table under test, starting with 10 slots */

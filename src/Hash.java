@@ -1,8 +1,8 @@
 /**
  * Hash table class
  *
- * @author <Put Something Here>
- * @version <Put Something Here>
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class Hash {
     /** Value returned when a name is not in the table */

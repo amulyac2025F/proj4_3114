@@ -2,8 +2,8 @@
  * Processes the insert, remove, and print commands using
  * two hash tables (artists and songs) and a graph.
  *
- * @author {Your Name Here}
- * @version {Put Something Here}
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class CommandProcessor {
     /** Hash table for artist names */

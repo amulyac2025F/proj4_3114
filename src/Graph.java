@@ -1,8 +1,8 @@
 /**
  * Undirected graph stored as an adjacency list.
  *
- * @author {Your Name Here}
- * @version {Put Something Here}
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class Graph {
     /** Marks a root in the union/find parent array */

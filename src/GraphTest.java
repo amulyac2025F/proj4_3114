@@ -3,8 +3,8 @@ import student.TestCase;
 /**
  * Tests for the Graph class.
  *
- * @author {Your Name Here}
- * @version {Put Something Here}
+ * @author nira21, amulyac
+ * @version 12/04/2026
  */
 public class GraphTest extends TestCase {
     /** Graph under test, starting with 2 node spots */
