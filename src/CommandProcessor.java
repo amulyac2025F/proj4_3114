@@ -5,8 +5,7 @@
  * @author {Your Name Here}
  * @version {Put Something Here}
  */
-public class CommandProcessor
-{
+public class CommandProcessor {
     /** Hash table for artist names */
     private Hash artists;
     /** Hash table for song names */
@@ -18,10 +17,9 @@ public class CommandProcessor
      * Create a new CommandProcessor.
      *
      * @param initHashSize
-     *     Starting size of each hash table
+     *            Starting size of each hash table
      */
-    public CommandProcessor(int initHashSize)
-    {
+    public CommandProcessor(int initHashSize) {
         artists = new Hash(initHashSize);
         songs = new Hash(initHashSize);
         graph = new Graph(initHashSize);
@@ -32,12 +30,11 @@ public class CommandProcessor
      * Insert an artist and song, and connect them in the graph.
      *
      * @param artist
-     *     Artist name
+     *            Artist name
      * @param song
-     *     Song name
+     *            Song name
      */
-    public void insert(String artist, String song)
-    {
+    public void insert(String artist, String song) {
         // graph node for the artist
         int artistNode = artists.find(artist);
         if (artistNode == -1) {
@@ -56,8 +53,7 @@ public class CommandProcessor
             if (songs.insert(song, songNode)) {
                 System.out.println("Song hash table size doubled.");
             }
-            System.out.println("|" + song
-                + "| is added to the Song database.");
+            System.out.println("|" + song + "| is added to the Song database.");
         }
 
         if (graph.hasEdge(artistNode, songNode)) {
@@ -74,10 +70,9 @@ public class CommandProcessor
      * Remove an artist from the hash table and graph.
      *
      * @param name
-     *     Artist name
+     *            Artist name
      */
-    public void removeArtist(String name)
-    {
+    public void removeArtist(String name) {
         // graph node that was removed, or -1 if not found
         int node = artists.remove(name);
         if (node == -1) {
@@ -96,10 +91,9 @@ public class CommandProcessor
      * Remove a song from the hash table and graph.
      *
      * @param name
-     *     Song name
+     *            Song name
      */
-    public void removeSong(String name)
-    {
+    public void removeSong(String name) {
         // graph node that was removed, or -1 if not found
         int node = songs.remove(name);
         if (node == -1) {
@@ -117,8 +111,7 @@ public class CommandProcessor
     /**
      * Print every artist and the total.
      */
-    public void printArtists()
-    {
+    public void printArtists() {
         artists.print();
         System.out.println("total artists: " + artists.size());
     }
@@ -127,8 +120,7 @@ public class CommandProcessor
     /**
      * Print every song and the total.
      */
-    public void printSongs()
-    {
+    public void printSongs() {
         songs.print();
         System.out.println("total songs: " + songs.size());
     }
@@ -137,8 +129,7 @@ public class CommandProcessor
     /**
      * Print the connected component info for the graph.
      */
-    public void printGraph()
-    {
+    public void printGraph() {
         graph.print();
     }
 }
