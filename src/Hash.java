@@ -4,15 +4,12 @@
  * @author <Put Something Here>
  * @version <Put Something Here>
  */
-
 public class Hash
 {
-	
-	/** Value returned when a name is not in the table */
+    /** Value returned when a name is not in the table */
     public static final int NOT_FOUND = -1;
     /** Marker left in a slot after its record is removed */
     private static final Record TOMBSTONE = new Record(null, NOT_FOUND);
-
     /** The array of slots */
     private Record[] table;
     /** Number of records currently in the table */
@@ -30,14 +27,16 @@ public class Hash
         count = 0;
     }
 
+
     /**
      * Compute the hash function
+     *
      * @param s
-     *      The string that we are hashing
+     *     The string that we are hashing
      * @param length
-     *      Length of the hash table (needed because this method is static)
+     *     Length of the hash table (needed because this method is static)
      * @return
-     *      The hash function value (the home slot in the table for this key)
+     *     The hash function value (the home slot in the table for this key)
      */
     public static int h(String s, int length)
     {
@@ -61,7 +60,6 @@ public class Hash
             sum += c[k] * mult;
             mult *= 256;
         }
-
         return (int)(Math.abs(sum) % length);
     }
 
