@@ -67,62 +67,58 @@ import java.io.FileNotFoundException;
  */
 
 public class GraphProject
-    	{
-    	    /** Position of the initial hash size in args */
-    	    private static final int HASH_SIZE_ARG = 0;
-    	    /** Position of the command file name in args */
-    	    private static final int FILE_ARG = 1;
-    	    /** Separator between artist and song in an insert */
-    	    private static final String SEP = "<SEP>";
+{
+    /** Position of the initial hash size in args */
+    private static final int HASH_SIZE_ARG = 0;
+    /** Position of the command file name in args */
+    private static final int FILE_ARG = 1;
+    /** Separator between artist and song in an insert */
+    private static final String SEP = "<SEP>";
 
-    	    /**
-    	     * @param args
-    	     *     Command line parameters
-    	     * @throws FileNotFoundException 
-    	     
-    	     */
-    	    public static void main(String[] args) throws FileNotFoundException
-    	        
-    	    {
-    	        // handles the hash tables and graph
-    	        CommandProcessor controller =
-    	            new CommandProcessor(Integer.parseInt(args[HASH_SIZE_ARG]));
-    	        // reads the command file
-    	        Scanner scanner = new Scanner(new File(args[FILE_ARG]));
+    /**
+     * @param args
+     *     Command line parameters
+     * @throws FileNotFoundException
+     *     if the command file does not exist
+     */
+    public static void main(String[] args)
+        throws FileNotFoundException
+    {
+        // handles the hash tables and graph
+        CommandProcessor controller =
+            new CommandProcessor(Integer.parseInt(args[HASH_SIZE_ARG]));
+        // reads the command file
+        Scanner scanner = new Scanner(new File(args[FILE_ARG]));
 
-    	        while (scanner.hasNextLine()) {
-    	            // current line split into the command word and the rest
-    	            String[] parts = scanner.nextLine().split(" ", 2);
+        while (scanner.hasNextLine()) {
+            // current line (trimmed) split into the command word and the rest
+            String[] parts = scanner.nextLine().trim().split(" ", 2);
 
-    	            if (parts[0].equals("insert")) {
-    	                // artist and song names
-    	                String[] names = parts[1].split(SEP);
-    	                controller.insert(names[0], names[1]);
-    	            }
-    	            else if (parts[0].equals("remove")) {
-    	                // type (artist or song) and the name
-    	                String[] target = parts[1].split(" ", 2);
-    	                if (target[0].equals("artist")) {
-    	                    controller.removeArtist(target[1]);
-    	                }
-    	                else {
-    	                    controller.removeSong(target[1]);
-    	                }
-    	            }
-    	            else if (parts[1].equals("artist")) {
-    	                controller.printArtists();
-    	            }
-    	            else if (parts[1].equals("song")) {
-    	                controller.printSongs();
-    	            }
-    	            else {
-    	                controller.printGraph();
-    	            }
-    	        }
-    	        scanner.close();
-    	    }
+            if (parts[0].equals("insert")) {
+                // artist and song names
+                String[] names = parts[1].split(SEP);
+                controller.insert(names[0].trim(), names[1].trim());
+            }
+            else if (parts[0].equals("remove")) {
+                // type (artist or song) and the name
+                String[] target = parts[1].split(" ", 2);
+                if (target[0].equals("artist")) {
+                    controller.removeArtist(target[1].trim());
+                }
+                else {
+                    controller.removeSong(target[1].trim());
+                }
+            }
+            else if (parts[1].equals("artist")) {
+                controller.printArtists();
+            }
+            else if (parts[1].equals("song")) {
+                controller.printSongs();
+            }
+            else {
+                controller.printGraph();
+            }
+        }
+        scanner.close();
+    }
 }
-
-    	
-    
-
