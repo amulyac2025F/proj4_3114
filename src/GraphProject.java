@@ -1,3 +1,4 @@
+import java.util.Scanner;
 // -------------------------------------------------------------------------
 /**
  * Usage: java GraphProject <init-hash-size> <command-file>
@@ -80,8 +81,8 @@ public class GraphProject
     	        
     	    {
     	        // handles the hash tables and graph
-    	        Controller controller =
-    	            new Controller(Integer.parseInt(args[HASH_SIZE_ARG]));
+    	        CommandProcessor controller =
+    	            new CommandProcessor(Integer.parseInt(args[HASH_SIZE_ARG]));
     	        // reads the command file
     	        Scanner scanner = new Scanner(new File(args[FILE_ARG]));
 
