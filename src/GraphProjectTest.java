@@ -59,7 +59,7 @@ public class GraphProjectTest
         // Setting up all the parameters 
         String[] args = new String[2];
         args[0] = "10";
-        args[1] = "SampleIO/P4s_sampleInput.txt";
+        args[1] = "SampleIO/P4_sampleInput.txt";
         
         // Invoke main method of our Graph Project
         GraphProject.main(args);
