@@ -2,15 +2,6 @@ import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-// -------------------------------------------------------------------------
-/**
- * Usage: java GraphProject <init-hash-size> <command-file>
- *
- * @author {Your Name Here}
- * @version {Put Something Here}
- *
- */
-
 /*
  * On my honor:
  *
@@ -66,6 +57,16 @@ import java.io.FileNotFoundException;
  *   academic integrity policies.
  */
 
+// -------------------------------------------------------------------------
+/**
+ * Reads a command file and runs each insert, remove, and print command
+ * on a database of artists and songs.
+ *
+ * Usage: java GraphProject {init-hash-size} {command-file}
+ *
+ * @author {Your Name Here}
+ * @version {Put Something Here}
+ */
 public class GraphProject
 {
     /** Position of the initial hash size in args */
