@@ -1,4 +1,7 @@
 import java.util.Scanner;
+import java.io.File;
+import java.io.FileNotFoundException;
+
 // -------------------------------------------------------------------------
 /**
  * Usage: java GraphProject <init-hash-size> <command-file>
@@ -75,9 +78,10 @@ public class GraphProject
     	    /**
     	     * @param args
     	     *     Command line parameters
+    	     * @throws FileNotFoundException 
     	     
     	     */
-    	    public static void main(String[] args)
+    	    public static void main(String[] args) throws FileNotFoundException
     	        
     	    {
     	        // handles the hash tables and graph
