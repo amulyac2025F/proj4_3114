@@ -4,8 +4,7 @@
  * @author <Put Something Here>
  * @version <Put Something Here>
  */
-public class Hash
-{
+public class Hash {
     /** Value returned when a name is not in the table */
     public static final int NOT_FOUND = -1;
     /** Marker left in a slot after its record is removed */
@@ -19,10 +18,9 @@ public class Hash
      * Create an empty hash table.
      *
      * @param size
-     *     Starting number of slots
+     *            Starting number of slots
      */
-    public Hash(int size)
-    {
+    public Hash(int size) {
         table = new Record[size];
         count = 0;
     }
@@ -32,22 +30,20 @@ public class Hash
      * Compute the hash function
      *
      * @param s
-     *     The string that we are hashing
+     *            The string that we are hashing
      * @param length
-     *     Length of the hash table (needed because this method is static)
+     *            Length of the hash table (needed because this method is
+     *            static)
      * @return
-     *     The hash function value (the home slot in the table for this key)
+     *         The hash function value (the home slot in the table for this key)
      */
-    public static int h(String s, int length)
-    {
+    public static int h(String s, int length) {
         int intLength = s.length() / 4;
         long sum = 0;
-        for (int j = 0; j < intLength; j++)
-        {
+        for (int j = 0; j < intLength; j++) {
             char[] c = s.substring(j * 4, (j * 4) + 4).toCharArray();
             long mult = 1;
-            for (int k = 0; k < c.length; k++)
-            {
+            for (int k = 0; k < c.length; k++) {
                 sum += c[k] * mult;
                 mult *= 256;
             }
@@ -55,8 +51,7 @@ public class Hash
 
         char[] c = s.substring(intLength * 4).toCharArray();
         long mult = 1;
-        for (int k = 0; k < c.length; k++)
-        {
+        for (int k = 0; k < c.length; k++) {
             sum += c[k] * mult;
             mult *= 256;
         }
@@ -68,11 +63,10 @@ public class Hash
      * Find the graph node for a name.
      *
      * @param name
-     *     Name to look up
+     *            Name to look up
      * @return the graph node, or NOT_FOUND
      */
-    public int find(String name)
-    {
+    public int find(String name) {
         // slot holding the name
         int slot = findSlot(name);
         if (slot == NOT_FOUND) {
@@ -87,13 +81,12 @@ public class Hash
      * if it is at least half full.
      *
      * @param name
-     *     Name to insert
+     *            Name to insert
      * @param node
-     *     Graph node for the name
+     *            Graph node for the name
      * @return true if the table doubled
      */
-    public boolean insert(String name, int node)
-    {
+    public boolean insert(String name, int node) {
         // whether the table had to grow
         boolean doubled = false;
         if (count >= table.length / 2) {
@@ -117,11 +110,10 @@ public class Hash
      * Remove a name, leaving a tombstone in its slot.
      *
      * @param name
-     *     Name to remove
+     *            Name to remove
      * @return the removed graph node, or NOT_FOUND
      */
-    public int remove(String name)
-    {
+    public int remove(String name) {
         // slot holding the name
         int slot = findSlot(name);
         if (slot == NOT_FOUND) {
@@ -138,8 +130,7 @@ public class Hash
     /**
      * Print every used slot in order.
      */
-    public void print()
-    {
+    public void print() {
         for (int i = 0; i < table.length; i++) {
             if (table[i] == TOMBSTONE) {
                 System.out.println(i + ": TOMBSTONE");
@@ -154,8 +145,7 @@ public class Hash
     /**
      * @return number of records in the table
      */
-    public int size()
-    {
+    public int size() {
         return count;
     }
 
@@ -164,11 +154,10 @@ public class Hash
      * Find which slot holds a name using quadratic probing.
      *
      * @param name
-     *     Name to look for
+     *            Name to look for
      * @return the slot, or NOT_FOUND
      */
-    private int findSlot(String name)
-    {
+    private int findSlot(String name) {
         // home slot for the name
         int home = h(name, table.length);
         for (int i = 0; i < table.length; i++) {
@@ -190,10 +179,9 @@ public class Hash
      * along its probe sequence.
      *
      * @param record
-     *     Record to place
+     *            Record to place
      */
-    private void place(Record record)
-    {
+    private void place(Record record) {
         // home slot for the record
         int home = h(record.name, table.length);
         // probe number
@@ -207,12 +195,10 @@ public class Hash
         table[slot] = record;
     }
 
-
     /**
      * Stores a name together with its graph node.
      */
-    private static class Record
-    {
+    private static class Record {
         /** The artist or song name */
         private String name;
         /** The graph node for this name */
@@ -220,12 +206,11 @@ public class Hash
 
         /**
          * @param name
-         *     The name
+         *            The name
          * @param node
-         *     The graph node
+         *            The graph node
          */
-        Record(String name, int node)
-        {
+        Record(String name, int node) {
             this.name = name;
             this.node = node;
         }

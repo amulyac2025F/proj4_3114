@@ -4,8 +4,7 @@
  * @author {Your Name Here}
  * @version {Put Something Here}
  */
-public class Graph
-{
+public class Graph {
     /** Marks a root in the union/find parent array */
     private static final int ROOT = -1;
 
@@ -20,10 +19,9 @@ public class Graph
      * Create an empty graph.
      *
      * @param size
-     *     Starting number of node spots
+     *            Starting number of node spots
      */
-    public Graph(int size)
-    {
+    public Graph(int size) {
         adj = new Edge[size];
         inUse = new boolean[size];
         numNodes = 0;
@@ -36,8 +34,7 @@ public class Graph
      *
      * @return the new node's number
      */
-    public int newNode()
-    {
+    public int newNode() {
         for (int i = 0; i < numNodes; i++) {
             if (!inUse[i]) {
                 inUse[i] = true;
@@ -66,13 +63,12 @@ public class Graph
      * Check whether two nodes are connected by an edge.
      *
      * @param a
-     *     First node
+     *            First node
      * @param b
-     *     Second node
+     *            Second node
      * @return true if the edge exists
      */
-    public boolean hasEdge(int a, int b)
-    {
+    public boolean hasEdge(int a, int b) {
         for (Edge e = adj[a]; e != null; e = e.next) {
             if (e.to == b) {
                 return true;
@@ -86,12 +82,11 @@ public class Graph
      * Add an undirected edge between two nodes.
      *
      * @param a
-     *     First node
+     *            First node
      * @param b
-     *     Second node
+     *            Second node
      */
-    public void addEdge(int a, int b)
-    {
+    public void addEdge(int a, int b) {
         adj[a] = new Edge(b, adj[a]);
         adj[b] = new Edge(a, adj[b]);
     }
@@ -101,10 +96,9 @@ public class Graph
      * Remove a node and every edge touching it.
      *
      * @param node
-     *     Node to remove
+     *            Node to remove
      */
-    public void removeNode(int node)
-    {
+    public void removeNode(int node) {
         for (Edge e = adj[node]; e != null; e = e.next) {
             // neighbor whose list still points back to node
             int other = e.to;
@@ -129,8 +123,7 @@ public class Graph
      * Use union/find to print the number of connected components
      * and the size of the largest one.
      */
-    public void print()
-    {
+    public void print() {
         // parent of each node in the union/find forest
         int[] parent = new int[numNodes];
         for (int i = 0; i < numNodes; i++) {
@@ -164,10 +157,9 @@ public class Graph
                 largest = Math.max(largest, treeSize[root]);
             }
         }
-        System.out.println("There are " + components
-            + " connected components");
-        System.out.println("The largest connected component has "
-            + largest + " elements");
+        System.out.println("There are " + components + " connected components");
+        System.out.println("The largest connected component has " + largest
+            + " elements");
     }
 
 
@@ -175,13 +167,12 @@ public class Graph
      * Find the root of a node's tree, compressing the path on the way.
      *
      * @param parent
-     *     Parent array
+     *            Parent array
      * @param node
-     *     Node to start from
+     *            Node to start from
      * @return the root
      */
-    private int find(int[] parent, int node)
-    {
+    private int find(int[] parent, int node) {
         if (parent[node] == ROOT) {
             return node;
         }
@@ -189,12 +180,10 @@ public class Graph
         return parent[node];
     }
 
-
     /**
      * One entry in a node's edge list.
      */
-    private static class Edge
-    {
+    private static class Edge {
         /** Node at the other end of this edge */
         private int to;
         /** Next edge in the list */
@@ -202,12 +191,11 @@ public class Graph
 
         /**
          * @param to
-         *     Node at the other end
+         *            Node at the other end
          * @param next
-         *     Next edge in the list
+         *            Next edge in the list
          */
-        Edge(int to, Edge next)
-        {
+        Edge(int to, Edge next) {
             this.to = to;
             this.next = next;
         }

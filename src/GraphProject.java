@@ -66,6 +66,13 @@ import java.io.FileNotFoundException;
  * academic integrity policies.
  */
 
+/**
+ * Reads a command file and runs each insert, remove, and print command
+ * on a database of artists and songs.
+ *
+ * @author {Your Name Here}
+ * @version {Put Something Here}
+ */
 public class GraphProject {
     /** Position of the initial hash size in args */
     private static final int HASH_SIZE_ARG = 0;
