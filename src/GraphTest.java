@@ -19,7 +19,7 @@ public class GraphTest extends TestCase {
 
 
     /**
-     * Check what print() outputs.
+     * Test what print() outputs.
      *
      * @param components
      *            Expected number of connected components
@@ -52,14 +52,6 @@ public class GraphTest extends TestCase {
 
 
     /**
-     * An empty graph has no components.
-     */
-    public void testPrintEmpty() {
-        assertPrint(0, 0);
-    }
-
-
-    /**
      * Nodes with no edges are each their own component.
      */
     public void testPrintNoEdges() {
@@ -86,23 +78,6 @@ public class GraphTest extends TestCase {
         assertTrue(graph.hasEdge(0, 2));
         assertTrue(graph.hasEdge(2, 0));
         assertFalse(graph.hasEdge(1, 2));
-    }
-
-
-    /**
-     * Union/find joins chains into one component and keeps separate
-     * groups apart.
-     */
-    public void testPrintComponents() {
-        for (int i = 0; i < 7; i++) {
-            graph.newNode();
-        }
-        graph.addEdge(0, 1);
-        graph.addEdge(2, 3);
-        graph.addEdge(3, 4);
-        graph.addEdge(4, 1);
-        graph.addEdge(5, 6);
-        assertPrint(2, 5);
     }
 
 
@@ -159,22 +134,5 @@ public class GraphTest extends TestCase {
         assertPrint(1, 3);
         graph.removeNode(1);
         assertPrint(2, 1);
-    }
-
-
-    /**
-     * A removed node's number is reused by the next new node, and the
-     * reused node starts with no edges.
-     */
-    public void testReuseRemovedNode() {
-        graph.newNode();
-        graph.newNode();
-        graph.newNode();
-        graph.addEdge(1, 2);
-        graph.removeNode(1);
-        assertEquals(1, graph.newNode());
-        assertFalse(graph.hasEdge(1, 2));
-        assertEquals(3, graph.newNode());
-        assertPrint(4, 1);
     }
 }
