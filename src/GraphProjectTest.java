@@ -105,18 +105,18 @@ public class GraphProjectTest extends TestCase {
     public void testInsert() throws IOException {
         String output = run("4", "insert Ma Rainey<SEP>Long Lonesome Blues\n"
             + "insert Ma Rainey<SEP>Long Lonesome Blues\n"
-            + "insert Blind Lemon Jefferson<SEP>Got The Blues\n"
-            + "insert Charley Patton<SEP>Pony Blues\n");
+            + "insert Blind Lemon Jefferson<SEP>Ma Rainey's Black Bottom\n"
+            + "insert Taylor Swift<SEP>Cruel Summer\n");
         assertFuzzyEquals("|Ma Rainey| is added to the Artist database.\n"
             + "|Long Lonesome Blues| is added to the Song database.\n"
             + "|Ma Rainey<SEP>Long Lonesome Blues| duplicates a "
             + "record already in the database.\n"
-            + "|Blind Lemon Jefferson| is added to the Artist " + "database.\n"
-            + "|Got The Blues| is added to the Song database.\n"
+            + "|Blind Lemon Jefferson| is added to the Artist database.\n"
+            + "|Ma Rainey's Black Bottom| is added to the Song database.\n"
             + "Artist hash table size doubled.\n"
-            + "|Charley Patton| is added to the Artist database.\n"
+            + "|Taylor Swift| is added to the Artist database.\n"
             + "Song hash table size doubled.\n"
-            + "|Pony Blues| is added to the Song database.\n", output);
+            + "|Cruel Summer| is added to the Song database.\n", output);
     }
 
 
@@ -129,13 +129,15 @@ public class GraphProjectTest extends TestCase {
     public void testRemove() throws IOException {
         String output = run("4", "insert Ma Rainey<SEP>Long Lonesome Blues\n"
             + "remove artist Ma Rainey\n" + "remove artist Ma Rainey\n"
-            + "remove song Long Lonesome Blues\n" + "remove song Pony Blues\n");
+            + "remove song Long Lonesome Blues\n"
+            + "remove song When Summer's Through\n");
         assertFuzzyEquals("|Ma Rainey| is added to the Artist database.\n"
             + "|Long Lonesome Blues| is added to the Song database.\n"
             + "|Ma Rainey| is removed from the Artist database.\n"
             + "|Ma Rainey| does not exist in the Artist database.\n"
-            + "|Long Lonesome Blues| is removed from the Song " + "database.\n"
-            + "|Pony Blues| does not exist in the Song database.\n", output);
+            + "|Long Lonesome Blues| is removed from the Song database.\n"
+            + "|When Summer's Through| does not exist in the Song "
+            + "database.\n", output);
     }
 
 
@@ -148,16 +150,17 @@ public class GraphProjectTest extends TestCase {
     public void testPrint() throws IOException {
         String output = run("10",
             "insert Blind Lemon Jefferson<SEP>Long Lonesome Blues\n"
-                + "insert Ma Rainey<SEP>Got The Blues\n" + "print artist\n"
-                + "print song\n" + "print graph\n");
+                + "insert Ma Rainey<SEP>Ma Rainey's Black Bottom\n"
+                + "print artist\n" + "print song\n" + "print graph\n");
         assertFuzzyEquals(
             "|Blind Lemon Jefferson| is added to the Artist database.\n"
                 + "|Long Lonesome Blues| is added to the Song database.\n"
                 + "|Ma Rainey| is added to the Artist database.\n"
-                + "|Got The Blues| is added to the Song database.\n"
-                + "0: |Blind Lemon Jefferson|\n" + "7: |Ma Rainey|\n"
-                + "total artists: 2\n" + "5: |Long Lonesome Blues|\n"
-                + "8: |Got The Blues|\n" + "total songs: 2\n"
+                + "|Ma Rainey's Black Bottom| is added to the Song "
+                + "database.\n" + "0: |Blind Lemon Jefferson|\n"
+                + "7: |Ma Rainey|\n" + "total artists: 2\n"
+                + "5: |Long Lonesome Blues|\n"
+                + "6: |Ma Rainey's Black Bottom|\n" + "total songs: 2\n"
                 + "There are 2 connected components\n"
                 + "The largest connected component has 2 elements\n", output);
     }
@@ -177,7 +180,6 @@ public class GraphProjectTest extends TestCase {
             + "|Long   Lonesome Blues| is added to the Song database.\n"
             + "|Long   Lonesome Blues| is removed from the Song "
             + "database.\n", output);
-        // fuzzy compare ignores extra spaces, so check them exactly too
         assertTrue(output.contains("|Long   Lonesome Blues|"));
     }
 
